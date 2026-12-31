@@ -1,0 +1,1 @@
+# Contributing\nPlease open an issue before substantial changes. Include reproduction steps and test on an Android device where possible.\n

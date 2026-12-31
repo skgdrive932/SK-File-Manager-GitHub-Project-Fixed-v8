@@ -1,0 +1,1 @@
+# Security Policy\nReport security concerns privately to skgdrive932@gmail.com. Do not publish credentials or private data in issues.\n
