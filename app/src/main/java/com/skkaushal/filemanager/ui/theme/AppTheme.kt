@@ -1,4 +1,4 @@
-package com.skkaushal.filemanager
+package com.skkaushal.filemanager.ui.theme
 
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.ui.graphics.Color
