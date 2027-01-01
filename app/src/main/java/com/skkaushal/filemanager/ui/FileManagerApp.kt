@@ -1,6 +1,13 @@
 @file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 
-package com.skkaushal.filemanager
+package com.skkaushal.filemanager.ui
+
+import com.skkaushal.filemanager.MainActivity
+import com.skkaushal.filemanager.core.util.formatSize
+import com.skkaushal.filemanager.core.util.scan
+import com.skkaushal.filemanager.domain.model.*
+import com.skkaushal.filemanager.ui.components.*
+import com.skkaushal.filemanager.ui.theme.*
 
 import android.content.ActivityNotFoundException
 import android.content.Intent
