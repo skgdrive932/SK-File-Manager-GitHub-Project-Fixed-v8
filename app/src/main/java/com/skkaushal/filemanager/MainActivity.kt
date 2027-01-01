@@ -1,5 +1,7 @@
 package com.skkaushal.filemanager
 
+import com.skkaushal.filemanager.ui.FileManagerApp
+
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
