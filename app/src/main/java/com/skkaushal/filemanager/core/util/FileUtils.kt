@@ -1,4 +1,4 @@
-package com.skkaushal.filemanager
+package com.skkaushal.filemanager.core.util
 
 import java.io.File
 
