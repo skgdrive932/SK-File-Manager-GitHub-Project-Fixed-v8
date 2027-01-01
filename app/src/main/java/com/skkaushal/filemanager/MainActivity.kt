@@ -152,26 +152,29 @@ class MainActivity : ComponentActivity() {
                     dest.exists() -> say("A file with this name already exists here")
                     c.file.isDirectory && (path == c.file || path.absolutePath.startsWith(c.file.absolutePath + "/")) ->
                         say("A folder can't be moved or copied into itself")
-                    else -> {
-                        val ok = runCatching {
-                            if (c.mode == ClipMode.MOVE) {
-                                if (!c.file.renameTo(dest)) {
-                                    c.file.copyRecursively(dest, overwrite = false)
-                                    c.file.deleteRecursively()
+                    else -> scope.launch {
+                        val result = withContext(Dispatchers.IO) {
+                            runCatching {
+                                if (c.mode == ClipMode.MOVE) {
+                                    if (c.file.renameTo(dest)) {
+                                        "Moved ${c.file.name}"
+                                    } else {
+                                        check(c.file.copyRecursively(dest, overwrite = false)) {
+                                            "Copy operation failed"
+                                        }
+                                        if (c.file.deleteRecursively()) "Moved ${c.file.name}"
+                                        else "Copied ${c.file.name}, but the original could not be removed"
+                                    }
+                                } else {
+                                    check(c.file.copyRecursively(dest, overwrite = false)) {
+                                        "Copy operation failed"
+                                    }
+                                    "Copied ${c.file.name}"
                                 }
-                            } else {
-                                c.file.copyRecursively(dest, overwrite = false)
-                            }
-                            true
-                        }.getOrDefault(false)
-                        if (ok) clip = null
-                        say(
-                            when {
-                                !ok -> "Could not paste"
-                                c.mode == ClipMode.MOVE -> "Moved ${c.file.name}"
-                                else -> "Copied ${c.file.name}"
-                            }
-                        )
+                            }.getOrElse { "Could not paste: ${it.message ?: "operation failed"}" }
+                        }
+                        if (result.startsWith("Moved ") || result.startsWith("Copied ")) clip = null
+                        say(result)
                         refresh++
                     }
                 }
