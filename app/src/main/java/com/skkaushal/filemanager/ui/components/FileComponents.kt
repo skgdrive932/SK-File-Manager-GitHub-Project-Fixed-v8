@@ -1,4 +1,7 @@
-package com.skkaushal.filemanager
+package com.skkaushal.filemanager.ui.components
+
+import com.skkaushal.filemanager.domain.model.*
+import com.skkaushal.filemanager.ui.theme.*
 
 import android.graphics.BitmapFactory
 import androidx.compose.foundation.Image
